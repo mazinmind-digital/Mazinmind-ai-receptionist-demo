@@ -1,0 +1,21 @@
+name = "mazinmind-receptionist-api"
+main = "worker/src/website.js"
+compatibility_date = "2026-10-31"
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = false
+
+[ai]
+binding = "AI"
+
+[[durable_objects.bindings]]
+name = "BUDGET"
+class_name = "InferenceBudget"
+
+[[migrations]]
+tag = "v1-website"
+new_sqlite_classes = ["InferenceBudget"]
+
+# TURNSTILE_SECRET_KEY must be set with the Worker secret store.
